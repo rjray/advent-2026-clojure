@@ -4,9 +4,22 @@
 (defn part-1
   "Day 01 Part 1"
   [input]
-  "Implement this part")
+  (->> input
+       u/parse-out-longs
+       (group-by identity)
+       (sort-by #(count (last %)))
+       reverse
+       (take 3)
+       (map first)
+       (apply *)))
 
 (defn part-2
   "Day 01 Part 2"
   [input]
-  "Implement this part")
+  (->> input
+       u/parse-out-longs
+       (group-by identity)
+       (sort-by #(count (last %)))
+       (take 3)
+       (map first)
+       (apply *)))
