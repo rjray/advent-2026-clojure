@@ -33,6 +33,16 @@ Day 1 (7:50).
 Felt good to get both parts right the first time, for a change. Clojure-fu is
 hella rusty, though... had to look up `sort-by` syntax.
 
+## [day01bis.clj](day01bis.clj)
+
+Well, as I went to sleep on day 1, it really annoyed me that I had duplicated
+6 lines of code simply because one part required `reverse` and the other part
+didn't. This is, after all, functional programming. Rewrote it to have one
+singular function for the algorithm logic and two calls into that, each of
+which supplies a function to be used in the algorithmic flow. According to
+[sloc](https://github.com/flosse/sloc), this is 3 source-lines shorter than the
+original. According to my tastes, it's much clearer.
+
 ## [day02.clj](day02.clj)
 
 Day 2 (--/--).
