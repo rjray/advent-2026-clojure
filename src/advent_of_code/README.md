@@ -45,7 +45,20 @@ original. According to my tastes, it's much clearer.
 
 ## [day02.clj](day02.clj)
 
-Day 2 (--/--).
+Day 2 (1:12:01/11:57:56).
+
+Got started late due to some non-programming, non-work responsibilities.
+
+Part 1 was infuriating to me, because I seemed to have temporarily forgotten
+how to do modulo arithmetic. Realizing that I needed a special-case for modulo
+values of zero took _way_ too long to understand.
+
+Part 2, I guess by this time I was just too worn out from the day's work and
+having to record some musical parts for a group project. I just couldn't seem
+to get anywhere at all in the moment. So I stopped myself and went to sleep.
+When I looked at it this morning, it became clear that one didn't need to
+actually "run" the program in this case once you knew how many of each color
+you had and what order to process them in.
 
 ## [day03.clj](day03.clj)
 
