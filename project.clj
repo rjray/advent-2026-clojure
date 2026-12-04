@@ -13,5 +13,6 @@
   ;; See https://github.com/NoahTheDuke/splint/blob/main/docs/usage.md
   :profiles {:dev {:dependencies [[io.github.noahtheduke/splint "1.25.0"]]}}
   :aliases {"splint" ["run" "-m" "noahtheduke.splint"]}
+  :jvm-opts ["-Djdk.attach.allowAttachSelf"]
   :main advent-of-code.core
   :repl-options {:init-ns advent-of-code.core})
