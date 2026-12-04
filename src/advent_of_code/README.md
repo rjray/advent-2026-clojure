@@ -77,7 +77,18 @@ actually spent on part 2.
 
 ## [day04.clj](day04.clj)
 
-Day 4 (--/--).
+Day 4 (1:51:26/1:57:09).
+
+Part 1 was a challenge, as I couldn't really match this problem to any
+algorithms that I knew by name. Which meant I couldn't really google it very
+well, either. I finally got a hint of sorts from a reddit thread, and was able
+to get a working solution. It took way too long to debug, though, because I had
+accidentally inserted an infinite-loop error at one point.
+
+Part 2 was a relief, because I could basically use part 1 as-is, with the
+exception of turning all the lines of input into a single line first. It _did_
+run much longer than I would have liked, though. There is probably a way to
+optimize it, but I'm going to take the win and call it a night.
 
 ## [day05.clj](day05.clj)
 
