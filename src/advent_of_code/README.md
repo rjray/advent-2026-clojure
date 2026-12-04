@@ -62,7 +62,18 @@ you had and what order to process them in.
 
 ## [day03.clj](day03.clj)
 
-Day 3 (--/--).
+Day 3 (1:47:56/22:16:12).
+
+Part 1 went... okay. I didn't get started until about 52 minutes into the
+unlock, but it still took longer than I would have liked. Too much time
+over-thinking the algorithm.
+
+Part 2, I just couldn't seem to wrap my head around. Finally got a hint on
+reddit that led me to the algebra I needed for the solution. Then, a dumb bug
+kept me at it almost 30 minutes longer than it needed to be. But I didn't
+stay up to fret on it, I went to bed after reading the part 2 description. And
+I spent most of the day at work, so I can't say for certain how much time I
+actually spent on part 2.
 
 ## [day04.clj](day04.clj)
 
