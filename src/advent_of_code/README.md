@@ -90,6 +90,17 @@ exception of turning all the lines of input into a single line first. It _did_
 run much longer than I would have liked, though. There is probably a way to
 optimize it, but I'm going to take the win and call it a night.
 
+## [day04bis.clj](day04bis.clj)
+
+Bothered by some made-in-haste inefficiencies, and the fact that it took part
+2 too long to run for my tastes, I did some playing around here. Clarified a
+couple of the doc strings, but mainly I replaced a `loop` construct with a
+`for` list-comprehension. It seems to have trimmed about 30% (ish) off of the
+run-time for part 2. But it made part 1 a little slower; I guess the savings
+over the `loop` has to be amortized over more iterations to really show up.
+Part 1 does 4021 smallish strings while part 2 does a single 20,000-character
+string.
+
 ## [day05.clj](day05.clj)
 
 Day 5 (--/--).
