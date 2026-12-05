@@ -103,7 +103,21 @@ string.
 
 ## [day05.clj](day05.clj)
 
-Day 5 (--/--).
+Day 5 (12:42:50/13:28:14).
+
+Part 1 was probably hugely over-engineered, to be honest. But I feel confident
+that it would work correctly with any of the varied inputs the AoC has for this
+given puzzle. It just used the combinatorics package generate all sequences of
+1-3 buttons and applied them in turn. `distinct` was used to eliminate any
+duplicates.
+
+Part 2 was not the curveball I was expecting. We were to determine all the
+numbers that could appear on the display from unlimited press combinations of
+the buttons, with the limit that the display would only display up to 4 digits
+and would not change at all if a button caused the value to exceed 9999. For
+this, I used the `PersistentQueue` class from Clojure and implemented a BFS.
+Any numbers above 9999 were discarded, and when the queue was empty the set of
+numbers that had been seen were summed up.
 
 ## [day06.clj](day06.clj)
 
