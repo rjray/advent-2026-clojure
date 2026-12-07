@@ -121,7 +121,17 @@ numbers that had been seen were summed up.
 
 ## [day06.clj](day06.clj)
 
-Day 6 (--/--).
+Day 6 (12:08:00/--).
+
+As of this update, I have only completed part 1.
+
+Part 1 was to take the data (which describes an undirected graph) and find the
+node that would be in the dead-center when the graph was converted to a
+two-dimensional grid. This was done with something similar to a topological
+sort, though my first attempt at that algorithm failed because the graph being
+undirected kept the algorithm from working. Got it working eventually, though,
+and got part 1 done. This was started on Saturday night, but not finished until
+I was able to sleep on it a bit.
 
 ## [day07.clj](day07.clj)
 
