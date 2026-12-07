@@ -133,9 +133,26 @@ undirected kept the algorithm from working. Got it working eventually, though,
 and got part 1 done. This was started on Saturday night, but not finished until
 I was able to sleep on it a bit.
 
+Part 2 requires creating the actual grid and determining the coordinates of the
+light whose label is `2026`. I don't yet fully understand the algorithms I've
+seen being used by others.
+
 ## [day07.clj](day07.clj)
 
-Day 7 (--/--).
+Day 7 (1:09:48/--).
+
+As of this update, I have only completed part 1.
+
+Part 1 was not that hard, it was mostly designing a suitable recursive
+algorithm for gradually evaluating the various map-points as they get
+referenced. I spent more time on getting good parsing of the data than I
+actually did on the puzzle itself, I think.
+
+Part 2 is a lot harder, as the goal is to determine the location of a map-point
+that isn't directly defined. From reading on reddit and such, I think the
+answer lies in expressing the map-points as a system of linear equations then
+using Gaussian Elimination to reduce the system to the point where we've
+solved for the `X`. I haven't done this, yet.
 
 ## [day08.clj](day08.clj)
 
