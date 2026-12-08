@@ -156,7 +156,44 @@ solved for the `X`. I haven't done this, yet.
 
 ## [day08.clj](day08.clj)
 
-Day 8 (--/--).
+Day 8 (1:14:13/12:19:49).
+
+As with most days this year, I didn't get started right as the puzzle opened.
+I think for this one I was almost exactly one hour behind, so part 1 would have
+been closer to just 15 minutes' effort.
+
+For part 1, I just took a brute-force approach of building up the string for
+each iteration of _N_, until I had the characters needed for the password of
+the requested length. It ran in about 6ms.
+
+For part 2, naturally the "twist" involved a ridiculously-higher offset number.
+I looked at this for a while right after finishing part 1, and thought of a
+couple of approaches. But it was late, I was tired, and I wanted to read a few
+chapters of the book I'm currently on. (The non-tech-book I'm currently on.)
+
+This morning, I took a fresh look and realized that neither of my ideas were
+feasible. The first would have been to maintain a sliding-window of enough
+characters for the next step-value (_N_) to extend the string while dropping
+all characters that wouldn't been needed at all. Viable, but tricky if the
+password itself crossed a step-boundary.
+
+The second idea was to try to do something with lazy sequences, `drop`-ing the
+first `x-1` characters and then using `take` to get the requested number of
+actual password characters. This _might_ have been viable, but I wasn't clear
+on how to create the sequence in such as way as to not have to have all 10e13
+previous characters still in memory. I believe it is possible to do this with
+a lazy-seq, but I don't yet know how.
+
+So I did a shallow skim of reddit posts, not looking at language or code but
+instead on their thoughts and hints. A user (`jad2192`) pointed out the
+recurrence relation in the progress of the steps, and how to use the quadratic
+formula to solve for the step _N_ you would need for determining the required
+characters.
+
+This was pretty straightforward to code, with the only bug I initially had
+being that I forgot to adjust for zero-indexing when applying the "start" value
+from the puzzle input. When run, this part took about 6.5ms. For fun, I used
+the same approach to re-run part 1, and it then ran in about 5.6ms.
 
 ## [day09.clj](day09.clj)
 
