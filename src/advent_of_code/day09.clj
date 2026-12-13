@@ -130,10 +130,9 @@
       (list todo field)
       (let [size (loop [prev (ring 0), b (first (adj (ring 0))), size 1]
                    (if (not= b (ring 0))
-                     (do
-                       (recur b
-                              (first (filter #(not= % prev) (adj b)))
-                              (inc size)))
+                     (recur b
+                            (first (filter #(not= % prev) (adj b)))
+                            (inc size))
                      size))]
         (if (not= size (count field)) nil (list todo field))))))
 
