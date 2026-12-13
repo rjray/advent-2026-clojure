@@ -199,6 +199,50 @@ the same approach to re-run part 1, and it then ran in about 5.6ms.
 
 Day 9 (--/--).
 
+Day 9. At this point in AoC, I was so woefully behind schedule that I can't
+even remember when I started working on this. But I can say that it is
+currently 10:22AM on December 13, well after the completion of this year's
+challenge.
+
+I wasn't sure how to approach part 1 initially. I did some googling on
+graph-related algorithms and searches. This was fairly different from most of
+these cases, since you didn't have the value at most nodes, you were actually
+looking for the value to put into most nodes. And said values propagated to the
+derivation of later nodes. Eventually, some of the hints from the reddit thread
+got me moving on it. I had to come up with ways to parameterize valid
+"movement" directions for a given cell based on the value(s) in adjacent cells.
+Calculating a correct adjacency matrix took several iterations to actually get
+to work. In the end, most of the debugging was focused on why the algorithm
+seemed to try to fill the entire field instead of stopping once the only
+remaining cells still had multiple candidates. Sadly, that was just a Boolean
+logic error that prevented it from stopping in those cases. By the time I had
+an answer for part 1, we were well past the day 9 window.
+
+As I expected, part 2 centered around filling in the whole field of cells. This
+didn't seem daunting at first, because like I said above the original code for
+part 1 had done that. But it wasn't going to be easy, because the "tricky"
+part was that the whole circuit had to be a single loop; no sub-graphs. That
+meant applying a sort of graph-cut approach. Again, I did some reading and
+took in hints from reddit.
+
+And somewhere in there, it all went pear-shaped.
+
+The algorithms I read, all were based on mutating data in the processing. And
+since I'm trying to adhere to functional programming principles, I had to make
+them work without direct mutations. It took what felt like forever. It was,
+frankly, a borderline obsession towards the end. Every bug I dealt with was
+local to the `graph-cut` function or the functions it called. I got into more
+than one infinite-loop situation, and countless cases of JVM-level exceptions.
+In the end, I was down to large numbers of print statements to trace the
+progression of various values. Finally, I realized that I was making changes
+to the graph itself in one of the ancillary functions but not returning the
+changed graph. So the changes were being discarded. Fixing that (and the
+subsequent niggling bugs caused by the fix) eventually gave me a working
+solution.
+
+Now, I'll look at other Clojure solutions that are almost certainly going to be
+half the length of mine, or shorter still.
+
 ## [day10.clj](day10.clj)
 
 Day 10 (--/--).
