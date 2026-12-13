@@ -1,6 +1,7 @@
 (ns advent-of-code.utils
   (:require [clojure.string :as str]
-            [clojure.java.io :as io])
+            [clojure.java.io :as io]
+            [clojure.pprint :as pp])
   (:import (java.security MessageDigest)
            (java.math BigInteger)))
 
@@ -174,3 +175,21 @@
   "Display a matrix of characters, as if on a terminal or similar"
   [lines]
   (println (str/join "\n" (map #(str/join %) lines))))
+
+(defn pqueue
+  "Create a PersistentQueue instance with the provided initial values"
+  [values]
+  (into clojure.lang.PersistentQueue/EMPTY values))
+
+(defn vadd
+  "Add two vectors, returning a vector. Just to make it clear and consistent."
+  [a b] (mapv + a b))
+
+(defn vsub
+  "Subtract two vectors, returning a vector."
+  [a b] (mapv - a b))
+
+(defn dump-map-ordered
+  "Turn a map into a list of [k v] vectors, then pretty-print it."
+  [m]
+  (pp/pprint (map #(list % (m %)) (sort (keys m)))))
