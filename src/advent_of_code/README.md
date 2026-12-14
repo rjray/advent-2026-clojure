@@ -133,9 +133,17 @@ undirected kept the algorithm from working. Got it working eventually, though,
 and got part 1 done. This was started on Saturday night, but not finished until
 I was able to sleep on it a bit.
 
-Part 2 requires creating the actual grid and determining the coordinates of the
-light whose label is `2026`. I don't yet fully understand the algorithms I've
-seen being used by others.
+This was the first day in which I wasn't able to complete both parts within the
+24-hour window. So I have no idea what the total time of effort was for part 2.
+
+I had looked at a number of approaches to part 2. Most were centered around
+laying out the grid, determining if the three reference points were on the
+coordinates they needed to be, then rotating or flipping as needed until they
+were. In the end, I chose to emulate an approach in which the three reference
+points are placed at their required locations, then a series of calculations
+were done based on distances to the top-left and top-right corners. In the
+end, the answer for part 2 came out in just under 89% of the time that part 1
+had taken.
 
 ## [day07.clj](day07.clj)
 

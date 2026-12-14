@@ -6,7 +6,7 @@
   "Add connections to `graph` between `n` and every element in `es`"
   [graph n es]
   (reduce (fn [graph' e]
-            (update (update graph' n (fnil conj #{})e ) e (fnil conj #{}) n))
+            (update (update graph' n (fnil conj #{}) e) e (fnil conj #{}) n))
           graph es))
 
 (defn- ->graph
@@ -61,18 +61,76 @@
 (defn- simple-bfs
   "Simple breadth-first search to get distances from given node to others"
   [graph start]
-  (let [queue (into clojure.lang.PersistentQueue/EMPTY [start])]
+  (let [queue (u/pqueue [start])]
     (loop [queue queue, dist {start 0}]
       (let [value (peek queue), queue (pop queue)]
         (if (nil? value)
           dist
-          (let [edges (filter #(not (contains? dist %)) (graph value))
-                [d q] (reduce (fn [[d q] n]
-                                [(conj d (inc (d value))) (into q (list n))])
-                              [dist queue] edges)]
-            (recur q d)))))))
+          (let [next-dist (inc (dist value))
+                edges     (filter #(not (contains? dist %)) (graph value))]
+            (recur (into queue edges) (reduce (fn [d n]
+                                                (assoc d n next-dist))
+                                              dist edges))))))))
+
+(defn- cached-dist
+  "Get the cached distance from `src` to `dst` across grid. Use `cache` if
+  possible. If it isn't in the cache, add it."
+  [src dst cache grid]
+  (let [cache (if (contains? cache src)
+                cache
+                (assoc cache src (simple-bfs grid src)))]
+    [(get-in cache [src dst]) cache]))
+
+(defn- find-top-corner
+  "Locate the coordinates of the specified (left or right) corner. Return the
+  coordinate pair and the updated distances cache. "
+  [which grid corners anchors cache]
+  (let [[op1 op2] (if (= which :left) [+ -] [- +])]
+    (loop [[corner & corners] corners, cache cache]
+      (if (nil? corner)
+        [corner cache]
+        (let [[results cache] (reduce (fn [[res-set cache] [target [y x]]]
+                                        (let [[d c] (cached-dist corner
+                                                                 target
+                                                                 cache
+                                                                 grid)
+                                              res   (op2 (op1 x y) d)]
+                                          [(conj res-set res) c]))
+                                      [#{} cache] anchors)]
+          (if (= 1 (count results))
+            [corner cache]
+            (recur corners cache)))))))
+
+(defn- find-node
+  "Locate the specific node on the grid described by `graph` and return coords"
+  [grid node anchors]
+  (let [cache               {}
+        corners             (map first (filter (fn [[_ ed]] (= 2 (count ed)))
+                                               grid))
+        [top-lt cache]      (find-top-corner :left grid corners anchors cache)
+        [top-rt cache]      (find-top-corner :right grid corners anchors cache)
+        [a1-y a1-x]         (anchors 1)
+        [tls-dist cache]    (cached-dist top-lt 1 cache grid)
+        [tlr-dist cache]    (cached-dist top-rt 1 cache grid)
+        tl-sum              (- (+ a1-x a1-y) tls-dist)
+        tr-diff             (+ (- a1-x a1-y) tlr-dist)
+        [corner-span cache] (cached-dist top-lt top-rt cache grid)
+        tl-x                (int (/ (- (+ tl-sum tr-diff) corner-span) 2))
+        tl-y                (- tl-sum tl-x)
+        tr-y                tl-y
+        tr-x                (+ tl-x corner-span)
+        [tl-dist cache]     (cached-dist top-lt node cache grid)
+        [tr-dist]           (cached-dist top-rt node cache grid)
+        y                   (int (/ (+ tl-dist tl-x tl-y
+                                       (- tr-x) tr-y tr-dist) 2))
+        x                   (+ (- tr-x tr-y tr-dist) y)]
+    [y x]))
 
 (defn part-2
   "Day 06 Part 2"
   [input]
-  "Implement this part")
+  (-> input
+      u/to-lines
+      ->graph
+      (find-node 2026 {1 [47 30], 2 [29 59], 3 [56 35]})
+      ((partial apply format "%d,%d"))))
