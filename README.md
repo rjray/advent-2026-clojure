@@ -14,7 +14,7 @@ comment code after the fact, when I'm not racing the clock.
 
 ## Stats
 
-Number of answers correct on first submission: 17/17 (100%)
+Number of answers correct on first submission: 18/18 (100%)
 
 ## Usage
 

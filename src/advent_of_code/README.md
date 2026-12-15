@@ -149,18 +149,106 @@ had taken.
 
 Day 7 (1:09:48/--).
 
-As of this update, I have only completed part 1.
-
 Part 1 was not that hard, it was mostly designing a suitable recursive
 algorithm for gradually evaluating the various map-points as they get
 referenced. I spent more time on getting good parsing of the data than I
 actually did on the puzzle itself, I think.
 
-Part 2 is a lot harder, as the goal is to determine the location of a map-point
-that isn't directly defined. From reading on reddit and such, I think the
-answer lies in expressing the map-points as a system of linear equations then
-using Gaussian Elimination to reduce the system to the point where we've
-solved for the `X`. I haven't done this, yet.
+Part 2 was a lot harder, as the goal is to determine the location of a
+map-point that isn't directly defined. From reading on reddit and such, I think
+the answer lies in expressing the map-points as a system of linear equations
+then using Gaussian Elimination to reduce the system to the point where we've
+solved for the `X`.
+
+I gradually got a version of a GE algorithm converted to Clojure, but it wasn't
+working at all. I traced things left and right, and things just seemed to be
+calculated correctly. Except for not yielding a solution for `X`. Finally, I
+took a Python solution that also used the GE algorithm and started dumping
+intermediate values from both programs for direct comparison. Even that wasn't
+helping me at first, as things were certainly diverging but it wasn't clear
+_where_ the diverging started.
+
+Out of frustration, I took it to the point of noting each line of input as it
+was processed into the system of linear equations. And therein I found the
+problem: building the linear equations was sensitive to the order in which the
+lines were processed. In part 1, I had parsed the input into a map structure
+with the text-token as the key and solved the part using that map. I
+(naturally) reused that sequence of steps for part 2, but iterating over the
+map contents didn't operate in the same order as insertion into the map had
+been done.
+
+To fix this, I did something I almost never do: I ret-con'd the part 1 code.
+To allow for part 1 to continue using a map while also letting part 2 use a
+list, I changed the way the data was built. I had started with this:
+
+``` clojure
+(defn- parse-content
+  [content]
+  ;; "parse-regexps" is a table of regular expressions for parsing
+  (loop [[[re func] & rem] parse-regexps]
+    (if (nil? re)
+      (throw (AssertionError. "Bad string"))
+      (let [m (re-matches re content)]
+        (if m
+          (func m)
+          (recur rem))))))
+
+(defn- ->map
+  [lines]
+  (reduce (fn [result line]
+            (let [[_ k v] (re-matches #"([A-Z]+)\s(.*)" line)]
+              (assoc result k (parse-content v))))
+          {} lines))
+
+(defn part-1
+  [input]
+  (->> input
+       ;; "u/to-lines" is a utility that splits a block of text on \n
+       u/to-lines
+       ->map
+       find-shovel
+       ((partial apply format "%d,%d"))))
+```
+
+I replaced the above with this:
+
+``` clojure
+(defn- ->pair
+  [line]
+  (let [[_ k v] (re-matches #"([A-Z]+)\s(.*)" line)] [k (parse-content v)]))
+
+(defn part-1
+  [input]
+  (->> input
+       u/to-lines
+       (map ->pair)
+       (into {})
+       find-shovel
+       ((partial apply format "%d,%d"))))
+```
+
+This results in the same map structure getting passed to `find-shovel`, and
+also allows me to do this for part 2:
+
+``` clojure
+(defn part-2
+  [input]
+  (-> input
+      u/to-lines
+      (->> (map ->pair))
+      ->system-of-le
+      (get-in ["X" 1])
+      (->> (map int))
+      ((partial apply format "%d,%d"))))
+```
+
+With this, the `->system-of-le` function gets the original sequence of pairs
+instead of a map.
+
+(The `->` macro was necessary in order to get the order of arguments needed
+for the `(get-in ["X" 1])` form. That made it necessary to get creative with
+`->>` to handle mapping lines to `->pair` and turning the BigInt values from
+the linear equations into regular integers for `format`.)
 
 ## [day08.clj](day08.clj)
 
