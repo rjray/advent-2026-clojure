@@ -343,6 +343,31 @@ half the length of mine, or shorter still.
 
 Day 10 (--/--).
 
+(Started on 12/15.)
+
+Part 1 went fairly quickly; because each robot is in its own section with only
+one safe-spot, there was no need to worry about a robot trying to find the
+distance to another robot's spot. Using a basic BFS was enough, mapping the
+function over the robots in each region and mapping that process over all of
+the regions.
+
+Part 2, naturally, was more difficult than simply applying a similar BFS
+approach to a set of states based on the current positions of all robots in a
+region. General consensus on reddit seemed to be to approach it with an A*
+search, using the reverse distances (safe-spot to robot) as a basis for the
+heuristic.
+
+This took a while, as I needed to remember how my existing min/max heap module
+worked. Taking some cues from a Python version that used the
+[heapq](https://docs.python.org/3/library/heapq.html) module, I knew that a
+min-heap was the way to go. So, I needed to remember how to do A* with a
+min-heap, and in a functional language. As it turns out, I've had to do this
+before in previous AoC years. Not that the code from those years was any more
+readable, but it gave me something to start with.
+
+In the end, it took longer to remember how to do A* than it took to remember
+how to utilize the [heap](heap.clj) code. And it ran right the first time!
+
 ## [day11.clj](day11.clj)
 
 Day 11 (--/--).
