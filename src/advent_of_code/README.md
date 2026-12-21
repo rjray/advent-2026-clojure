@@ -372,6 +372,53 @@ how to utilize the [heap](heap.clj) code. And it ran right the first time!
 
 Day 11 (--/--).
 
+(Started around 12/19 or so, majority of the work done on 12/21.)
+
+Part 1 was another machine-emulation problem, and went pretty easily. The
+machine in question only had a very small number of operations and emulating
+it only took about 9 lines code (not counting the conversion of the text lines
+to an instruction representation).
+
+You never know what the twist will be for part 2, and I had thought it would
+be something based on recognizing loops, etc. Rather, it was a sort of inverse
+of the initial problem; the "code" actually takes the location ID and returns
+the item-number stored there. So the task is to find _all_ location ID values
+that would produce the desired item-number. However, a location ID can be
+negative, and there is no upper or lower bound.
+
+Unfortunately for me, I had no real idea what mathematical algorithm I would
+need for this. Nor did I know, really, what to google for in this case. Turning
+to reddit, the consensus seemed to be a process of identifying bounds-ranges
+within which the desired value would appear. And the approaches varied a bit
+from person to person, but the one that caught my eye was a dynamic programming
+approach. I find DP algorithms a challenge to implement in a functional
+programming way, so I chose this one for the practice.
+
+Coding it was a little ugly in places, mostly due to a number of nested if-else
+blocks. Once I had it coded (using a Python adaptation as a guide) I fixed a
+couple of small bugs that I had introduced. But the first time I ran it, it ran
+for several minutes before I stopped it. There is no reason why a DP algorithm
+should take that long. I had made a mistake in the way I memoized the core
+solver function, so none of the repeated calls were being cached. Once I fixed
+it, it produced an answer in less than 40ms. But there was a problem...
+
+At one point, I had run the Python code on my input, because I (naively) was
+wondering if maybe it _should_ take a while to run (it produced the answer
+almost instantly). Because of this, I knew what the correct answer was, and my
+code had produced a *significantly* smaller value.
+
+It took a few iterations, but I finally realized that I was using the maximum
+and minimum integer values for positive/negative infinity. Those were not
+nearly adequate. So I replaced them with `Long/MAX_VALUE` and `Long/MIN_VALUE`
+and tried again. I got a `long overflow` execution error. So, I used `bigint`
+to cast those values into `BigInt` and tried _again_. This time I got a value
+that matched the Python code.
+
+I had a moment of doubt as to whether I should count part 2 of this day as
+being right on the first submission. In the end I am taking it that way simply
+because I was 100% sure that the initial answer was significantly too low. The
+gap between it and part 1 was not nearly large-enough for AoC.
+
 ## [day12.clj](day12.clj)
 
 Day 12 (--/--).
