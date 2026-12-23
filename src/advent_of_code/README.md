@@ -422,3 +422,7 @@ gap between it and part 1 was not nearly large-enough for AoC.
 ## [day12.clj](day12.clj)
 
 Day 12 (--/--).
+
+This is not done. I gave an answer that I got from running the code referenced
+in the block-comment at the top of this file. I will go back and debug this,
+but I can't right now.
